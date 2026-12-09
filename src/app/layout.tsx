@@ -1,7 +1,7 @@
 import { headers } from 'next/headers'
 import Script from 'next/script'
 import { Gantari, Geist, Geist_Mono } from 'next/font/google'
-import './globals.css'
+import '@/styles/globals.css'
 import { routing } from '@/i18n/routing'
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID

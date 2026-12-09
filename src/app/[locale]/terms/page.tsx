@@ -1,6 +1,6 @@
 'use client'
 import { H3, H4 } from '@/components/ui/typography'
-import { Header } from '../../components/Header'
+import { Header } from '@/components/sections/Header'
 import { LenisProvider } from '@/contexts/lenis-context'
 import { AnimationProvider } from '@/contexts/animation-context'
 import { useMessages } from 'next-intl'

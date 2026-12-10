@@ -4,9 +4,14 @@ import jarov from '@/assets/carousel/jarov.jpg'
 import suomi from '@/assets/carousel/suomi.jpg'
 import visionary from '@/assets/carousel/visionary.jpg'
 
+export type OptimizedImage = Readonly<{
+    src: string
+    srcSet: string
+}>
+
 export type ProjectItem = Readonly<{
     title: string
-    image: typeof dock
+    image: OptimizedImage
     span?: boolean
     description: string
     works: ReadonlyArray<string>

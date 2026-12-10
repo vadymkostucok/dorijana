@@ -1,4 +1,3 @@
-'use client'
 import { useEffect, useState } from 'react'
 import { Loader } from '@/components/Loader'
 import { Header } from '@/components/sections/Header'
@@ -9,12 +8,22 @@ import { Work } from '@/components/sections/Work'
 import { Partners } from '@/components/sections/Partners'
 import { Quality } from '@/components/sections/Quality'
 import { Projects } from '@/components/sections/Project/Projects'
+import type { OptimizedImage } from '@/components/sections/Project/projects-data'
 import { Footer } from '@/components/sections/Footer'
 import { AnimationProvider } from '@/contexts/animation-context'
 import { LenisProvider } from '@/contexts/lenis-context'
 import { useDisableScroll } from '@/hooks/useDisableScroll'
+import { PageProviders, type PageProps } from './PageProviders'
 
-function Content({ mounted }: { mounted: boolean }) {
+type ProjectImages = ReadonlyArray<OptimizedImage>
+
+function Content({
+    mounted,
+    projectImages,
+}: {
+    mounted: boolean
+    projectImages: ProjectImages
+}) {
     useDisableScroll(mounted)
     return (
         <AnimationProvider enabled={!mounted}>
@@ -25,13 +34,16 @@ function Content({ mounted }: { mounted: boolean }) {
             <Work />
             <Partners />
             <Quality />
-            <Projects />
+            <Projects images={projectImages} />
             <Footer />
         </AnimationProvider>
     )
 }
 
-export function HomePage() {
+export function HomePage({
+    projectImages,
+    ...pageProps
+}: PageProps & { projectImages: ProjectImages }) {
     const [mounted, setMounted] = useState(true)
     const [visible, setVisible] = useState(true)
 
@@ -41,13 +53,18 @@ export function HomePage() {
     }, [])
 
     return (
-        <div className="font-sans relative overflow-hidden">
-            {mounted && (
-                <Loader visible={visible} onFinish={() => setMounted(false)} />
-            )}
-            <LenisProvider>
-                <Content mounted={mounted} />
-            </LenisProvider>
-        </div>
+        <PageProviders {...pageProps}>
+            <div className="font-sans relative overflow-hidden">
+                {mounted && (
+                    <Loader
+                        visible={visible}
+                        onFinish={() => setMounted(false)}
+                    />
+                )}
+                <LenisProvider>
+                    <Content mounted={mounted} projectImages={projectImages} />
+                </LenisProvider>
+            </div>
+        </PageProviders>
     )
 }

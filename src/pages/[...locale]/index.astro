@@ -1,0 +1,29 @@
+---
+import { getImage } from 'astro:assets'
+import Layout from '@/layouts/Layout.astro'
+import { HomePage } from '@/components/pages/HomePage'
+import { PROJECT_IMAGES } from '@/components/sections/Project/projects-data'
+import { loadPageProps } from '@/lib/page-props'
+
+const IMAGE_QUALITY = 75
+
+const pageProps = await loadPageProps(Astro.params.locale, Astro.url.pathname)
+if (!pageProps) {
+    return new Response(null, { status: 404 })
+}
+
+const projectImages = await Promise.all(
+    PROJECT_IMAGES.map(async ({ image }) => {
+        const optimized = await getImage({
+            src: image,
+            layout: 'full-width',
+            quality: IMAGE_QUALITY,
+        })
+        return { src: optimized.src, srcSet: optimized.srcSet.attribute }
+    }),
+)
+---
+
+<Layout locale={pageProps.locale} messages={pageProps.messages}>
+    <HomePage client:load {...pageProps} projectImages={projectImages} />
+</Layout>

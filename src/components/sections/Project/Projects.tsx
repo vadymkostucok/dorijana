@@ -1,5 +1,3 @@
-'use client'
-
 import { Box } from '@/components/ui/box'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
 import { MotionBox } from '@/lib/motion-components'
@@ -7,7 +5,7 @@ import { Variants } from 'motion/react'
 import { useTranslations } from 'use-intl'
 import { PROJECT_IMAGES } from './projects-data'
 import { ProjectCard } from './ProjectCard'
-import type { ProjectItem } from './projects-data'
+import type { OptimizedImage, ProjectItem } from './projects-data'
 
 const PROJECTS_GRID_CLASSES = [
     'pt-10 pb-5',
@@ -28,7 +26,11 @@ const containerVariants: Variants = {
     },
 }
 
-export const Projects = () => {
+export const Projects = ({
+    images,
+}: {
+    images: ReadonlyArray<OptimizedImage>
+}) => {
     const t = useTranslations('projects')
     const animationsEnabled = useAnimationsEnabled()
     const gridTexts = t.raw('grid') as string[]
@@ -41,7 +43,7 @@ export const Projects = () => {
 
     const projects: ProjectItem[] = localeProjects.map((p, i) => ({
         ...p,
-        image: PROJECT_IMAGES[i]!.image,
+        image: images[i]!,
         span: PROJECT_IMAGES[i]?.span ?? p.span,
     }))
 

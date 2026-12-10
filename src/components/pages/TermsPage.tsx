@@ -1,9 +1,9 @@
-'use client'
 import { H3, H4 } from '@/components/ui/typography'
 import { Header } from '@/components/sections/Header'
 import { LenisProvider } from '@/contexts/lenis-context'
 import { AnimationProvider } from '@/contexts/animation-context'
 import { useMessages } from 'use-intl'
+import { PageProviders, type PageProps } from './PageProviders'
 
 type Clause = {
     id: string
@@ -29,7 +29,7 @@ function ClauseItem({ clause }: { clause: Clause }) {
     )
 }
 
-export function TermsPage() {
+function TermsContent() {
     const messages = useMessages()
     const terms = messages.terms as
         | {
@@ -71,5 +71,13 @@ export function TermsPage() {
                 </AnimationProvider>
             </LenisProvider>
         </div>
+    )
+}
+
+export function TermsPage(props: PageProps) {
+    return (
+        <PageProviders {...props}>
+            <TermsContent />
+        </PageProviders>
     )
 }

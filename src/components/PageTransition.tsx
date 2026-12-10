@@ -1,4 +1,3 @@
-'use client'
 import { motion, AnimatePresence } from 'motion/react'
 import { useFullPathname } from '@/contexts/pathname-context'
 import { routing } from '@/i18n/routing'

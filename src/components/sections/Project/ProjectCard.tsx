@@ -40,6 +40,8 @@ export const ProjectCard = ({
         <div className="absolute inset-0">
             <img
                 src={project.image.src}
+                srcSet={project.image.srcSet}
+                sizes="100vw"
                 alt={project.title}
                 loading="lazy"
                 decoding="async"

@@ -1,0 +1,14 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import { TermsPage } from '@/components/pages/TermsPage'
+import { loadPageProps } from '@/lib/page-props'
+
+const pageProps = await loadPageProps(Astro.params.locale, Astro.url.pathname)
+if (!pageProps) {
+    return new Response(null, { status: 404 })
+}
+---
+
+<Layout locale={pageProps.locale} messages={pageProps.messages}>
+    <TermsPage client:load {...pageProps} />
+</Layout>

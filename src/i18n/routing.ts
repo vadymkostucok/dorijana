@@ -1,9 +1,11 @@
-import { defineRouting } from 'next-intl/routing'
-
-export const routing = defineRouting({
+export const routing = {
     locales: ['cs', 'en', 'ru'],
     defaultLocale: 'cs',
-    localePrefix: 'as-needed',
-})
+} as const
 
 export type Locale = (typeof routing.locales)[number]
+
+export function localeFromPathSegment(segment: string | undefined) {
+    if (segment === undefined) return routing.defaultLocale
+    return routing.locales.find((locale) => locale === segment)
+}

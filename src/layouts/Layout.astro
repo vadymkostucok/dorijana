@@ -1,0 +1,61 @@
+---
+import { Font } from 'astro:assets'
+import { createTranslator, type Locale, type Messages } from 'use-intl'
+import '@/styles/globals.css'
+
+type Props = {
+    locale: Locale
+    messages: Messages
+}
+
+const { locale, messages } = Astro.props
+const t = createTranslator({ locale, messages, namespace: 'metadata' })
+
+const GA_ID = import.meta.env.PUBLIC_GA_ID
+const googleAnalyticsScript = `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '${GA_ID}');
+`
+---
+
+<html lang={locale} class="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{t('title')}</title>
+        <meta name="description" content={t('description')} />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+        <Font cssVariable="--font-gantari-sans-face" preload />
+        <Font cssVariable="--font-geist-sans-face" preload />
+        <Font cssVariable="--font-geist-mono-face" preload />
+    </head>
+    <body class="antialiased">
+        {
+            GA_ID && (
+                <>
+                    <script
+                        is:inline
+                        async
+                        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+                    />
+                    <script
+                        is:inline
+                        id="google-analytics"
+                        set:html={googleAnalyticsScript}
+                    />
+                </>
+            )
+        }
+        <slot />
+    </body>
+</html>
+
+<style is:global>
+    body {
+        --font-gantari-sans: var(--font-gantari-sans-face);
+        --font-geist-sans: var(--font-geist-sans-face);
+        --font-geist-mono: var(--font-geist-mono-face);
+    }
+</style>

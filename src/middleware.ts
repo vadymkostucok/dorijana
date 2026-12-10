@@ -10,7 +10,7 @@ import {
     routing,
 } from '@/i18n/routing'
 
-const UNLOCALIZED_PATH = /^\/(api|_next|_vercel|_astro|_image|.*\..*)/
+const UNLOCALIZED_PATH = /^\/(api|_next|_astro|_image|.*\..*)/
 const REDIRECT_STATUS = 307
 
 const localsOfHandledRequests = new WeakSet<App.Locals>()

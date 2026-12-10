@@ -1,6 +1,5 @@
 import { defineConfig, fontProviders } from 'astro/config'
 import react from '@astrojs/react'
-import vercel from '@astrojs/vercel'
 import tailwindcss from '@tailwindcss/vite'
 
 const variableFont = {
@@ -12,7 +11,6 @@ const variableFont = {
 
 export default defineConfig({
     output: 'server',
-    adapter: vercel({ imageService: true }),
     integrations: [react()],
     fonts: [
         {

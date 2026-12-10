@@ -7,7 +7,7 @@ import importPlugin from 'eslint-plugin-import'
 import astro from 'eslint-plugin-astro'
 
 const eslintConfig = defineConfig([
-    globalIgnores(['public/', 'dist/', '.astro/', '.vercel/']),
+    globalIgnores(['public/', 'dist/', '.astro/']),
     tseslint.configs.recommended,
     {
         rules: {

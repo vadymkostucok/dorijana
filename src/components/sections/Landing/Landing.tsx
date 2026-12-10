@@ -7,7 +7,7 @@ import { LogoText } from '@/assets/logo/LogoText'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
 import { MotionBox, MotionFlexContainer } from '@/lib/motion-components'
 import { Variants } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 
 const parentVariants: Variants = {
     hidden: {

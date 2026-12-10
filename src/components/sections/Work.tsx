@@ -5,7 +5,7 @@ import { useAnimationsEnabled } from '@/contexts/animation-context'
 import { slideFromLeft, lineExpand } from '@/lib/animations'
 import { MotionBox, MotionFlexContainer } from '@/lib/motion-components'
 import { motion, stagger, Variants } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 
 const WORK_GRID_CLASSES = [
     'px-10 lg:px-0 pt-10',

@@ -8,7 +8,7 @@ import {
     slideFromRight,
 } from '@/lib/animations'
 import { MotionBox, MotionH3, MotionP } from '@/lib/motion-components'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 
 const ABOUT_GRID_CLASSES = [
     'px-10 lg:px-0 pt-10',

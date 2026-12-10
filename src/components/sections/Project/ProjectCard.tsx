@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { H3, TypographySmall } from '@/components/ui/typography'
 import { Variants } from 'motion/react'
 import { MotionBox } from '@/lib/motion-components'
@@ -39,11 +38,12 @@ export const ProjectCard = ({
         }}
     >
         <div className="absolute inset-0">
-            <Image
-                src={project.image}
+            <img
+                src={project.image.src}
                 alt={project.title}
-                fill
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-black/35 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-500" />
         </div>

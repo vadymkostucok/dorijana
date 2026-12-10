@@ -5,7 +5,7 @@ import { TypographyLarge, TypographyMuted } from '@/components/ui/typography'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { motion, Variants } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { Link } from '@/i18n/navigation'
 
 const parentVariants: Variants = {

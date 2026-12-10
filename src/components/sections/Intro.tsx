@@ -9,7 +9,7 @@ import { useLenis } from '@/contexts/lenis-context'
 import { lineExpand } from '@/lib/animations'
 import { MotionBox } from '@/lib/motion-components'
 import { motion, Variants } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 
 type IntroCard = {
     numeration: string

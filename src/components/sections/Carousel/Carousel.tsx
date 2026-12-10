@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import Image from 'next/image'
 import { FlexContainer } from '@/components/ui/flexContainer'
 import { Box } from '@/components/ui/box'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -126,10 +125,12 @@ export const Carousel = () => {
                     {carouselItems.map((item, index) => (
                         <SwiperSlide key={index}>
                             <div className="group w-full h-[50vh] relative">
-                                <Image
-                                    src={item.image}
+                                <img
+                                    src={item.image.src}
                                     alt={`Carousel image ${index + 1}`}
-                                    fill
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="absolute inset-0 size-full"
                                     style={{ objectFit: 'cover' }}
                                 />
                                 <div className="absolute top-0 left-0 w-full h-full flex justify-center items-center bg-black/35 group-hover:bg-black/75 duration-500">

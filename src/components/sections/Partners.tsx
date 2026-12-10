@@ -3,7 +3,7 @@ import { Box } from '@/components/ui/box'
 import { useAnimationsEnabled } from '@/contexts/animation-context'
 import { MotionBox } from '@/lib/motion-components'
 import { motion, Variants } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 
 import { MetrostavLogo } from '@/assets/partners/Metrostav'
 import { CzechSonLogo } from '@/assets/partners/CzechSon'

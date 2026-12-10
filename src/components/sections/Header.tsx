@@ -8,9 +8,9 @@ import { lineExpand } from '@/lib/animations'
 import { MotionBox } from '@/lib/motion-components'
 import { motion, stagger, Variants } from 'motion/react'
 import { useLenis } from '@/contexts/lenis-context'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { Link, usePathname } from '@/i18n/navigation'
-import { useLocale } from 'next-intl'
+import { useLocale } from 'use-intl'
 import { routing } from '@/i18n/routing'
 
 const parentVariants: Variants = {

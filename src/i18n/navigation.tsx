@@ -1,9 +1,7 @@
 import { ComponentProps, MouseEvent } from 'react'
 import { useLocale } from 'use-intl'
 import { useFullPathname } from '@/contexts/pathname-context'
-import { routing, type Locale } from './routing'
-
-const LOCALE_COOKIE = 'NEXT_LOCALE'
+import { LOCALE_COOKIE, routing, type Locale } from './routing'
 
 type LinkProps = Omit<ComponentProps<'a'>, 'href'> & {
     href: string

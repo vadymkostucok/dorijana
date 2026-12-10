@@ -3,6 +3,8 @@ export const routing = {
     defaultLocale: 'cs',
 } as const
 
+export const LOCALE_COOKIE = 'NEXT_LOCALE'
+
 export type Locale = (typeof routing.locales)[number]
 
 export function localeFromPathSegment(segment: string | undefined) {

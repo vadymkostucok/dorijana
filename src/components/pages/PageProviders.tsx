@@ -1,7 +1,8 @@
 import { ReactNode } from 'react'
-import { IntlProvider, type Locale, type Messages } from 'use-intl'
+import { IntlProvider, type Messages } from 'use-intl'
 import { PageTransition } from '@/components/PageTransition'
 import { PathnameProvider } from '@/contexts/pathname-context'
+import type { Locale } from '@/i18n/routing'
 
 export type PageProps = {
     locale: Locale

@@ -1,7 +1,14 @@
 import { match } from '@formatjs/intl-localematcher'
 import { defineMiddleware } from 'astro:middleware'
 import Negotiator from 'negotiator'
-import { findLocale, LOCALE_COOKIE, routing, type Locale } from '@/i18n/routing'
+import {
+    addLocalePrefix,
+    findLocale,
+    hasLocalePrefix,
+    LOCALE_COOKIE,
+    removeLocalePrefix,
+    routing,
+} from '@/i18n/routing'
 
 const UNLOCALIZED_PATH = /^\/(api|_next|_vercel|_astro|_image|.*\..*)/
 const REDIRECT_STATUS = 307
@@ -18,25 +25,15 @@ function localeFromAcceptLanguage(headers: Headers) {
     }
 }
 
-function hasPrefix(pathname: string, prefix: string) {
-    return pathname === prefix || pathname.startsWith(`${prefix}/`)
-}
-
 function matchLocalePrefix(pathname: string) {
     for (const locale of routing.locales) {
-        const prefix = `/${locale}`
-        if (hasPrefix(pathname, prefix)) return { locale, isExact: true }
-        if (hasPrefix(pathname.toLowerCase(), prefix)) return { locale, isExact: false }
+        if (hasLocalePrefix(pathname, locale)) return { locale, isExact: true }
+        if (hasLocalePrefix(pathname.toLowerCase(), locale)) return { locale, isExact: false }
     }
 }
 
 function removeTrailingSlash(pathname: string) {
     return pathname !== '/' && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
-}
-
-function addLocalePrefix(locale: Locale, pathname: string) {
-    const prefix = `/${locale}`
-    return pathname === '/' ? prefix : `${prefix}${pathname}`
 }
 
 function alternateLinks(unprefixedPathname: string, request: Request, requestUrl: URL) {
@@ -52,7 +49,7 @@ function alternateLinks(unprefixedPathname: string, request: Request, requestUrl
     const link = (pathname: string, hreflang: string) =>
         `<${new URL(pathname, baseUrl)}>; rel="alternate"; hreflang="${hreflang}"`
     const localeLinks = routing.locales.map((locale) =>
-        link(locale === routing.defaultLocale ? unprefixedPathname : addLocalePrefix(locale, unprefixedPathname), locale),
+        link(locale === routing.defaultLocale ? unprefixedPathname : addLocalePrefix(unprefixedPathname, locale), locale),
     )
     return [...localeLinks, link(unprefixedPathname, 'x-default')].join(', ')
 }
@@ -76,7 +73,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
 
     const unprefixedPathname = removeTrailingSlash(
-        prefixMatch ? pathname.slice(`/${prefixMatch.locale}`.length) || '/' : pathname,
+        prefixMatch ? removeLocalePrefix(pathname, prefixMatch.locale) : pathname,
     )
     const redirectTo = (target: string) => {
         const location = new URL(`${target}${context.url.search}`, context.url)
@@ -84,8 +81,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
     const isDefaultLocale = locale === routing.defaultLocale
 
-    if (!prefixMatch && !isDefaultLocale) return redirectTo(addLocalePrefix(locale, unprefixedPathname))
-    if (prefixMatch && !prefixMatch.isExact) return redirectTo(addLocalePrefix(prefixMatch.locale, unprefixedPathname))
+    if (!prefixMatch && !isDefaultLocale) return redirectTo(addLocalePrefix(unprefixedPathname, locale))
+    if (prefixMatch && !prefixMatch.isExact) return redirectTo(addLocalePrefix(unprefixedPathname, prefixMatch.locale))
     if (prefixMatch && isDefaultLocale) return redirectTo(unprefixedPathname)
 
     const response = await next()

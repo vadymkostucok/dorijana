@@ -18,7 +18,7 @@ function localizeHref(href: string, locale: Locale, forcePrefix: boolean) {
     return `/${locale}${pathname}`
 }
 
-export function Link({ href, locale, onClick, ref, ...rest }: LinkProps) {
+export function Link({ href, locale, onClick, ...rest }: LinkProps) {
     const currentLocale = useLocale()
     const isChangingLocale = locale != null && locale !== currentLocale
 
@@ -31,7 +31,6 @@ export function Link({ href, locale, onClick, ref, ...rest }: LinkProps) {
 
     return (
         <a
-            ref={ref}
             href={localizeHref(href, locale ?? currentLocale, locale != null)}
             hrefLang={isChangingLocale ? locale : undefined}
             onClick={handleClick}

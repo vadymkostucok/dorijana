@@ -1,0 +1,27 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import { routing } from '@/i18n/routing'
+import { loadPageProps } from '@/lib/page-props'
+
+const { locale, messages } = await loadPageProps(
+    routing.defaultLocale,
+    Astro.url.pathname,
+)
+---
+
+<Layout locale={locale} messages={messages}>
+    <div class="flex h-screen flex-col items-center justify-center text-center">
+        <div>
+            <h1
+                class="mr-5 inline-block border-r border-white/30 pr-[23px] align-top text-2xl leading-[49px] font-medium"
+            >
+                404
+            </h1>
+            <div class="inline-block">
+                <h2 class="text-sm leading-[49px] font-normal">
+                    This page could not be found.
+                </h2>
+            </div>
+        </div>
+    </div>
+</Layout>

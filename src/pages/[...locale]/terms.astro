@@ -1,12 +1,15 @@
 ---
 import Layout from '@/layouts/Layout.astro'
 import { TermsPage } from '@/components/pages/TermsPage'
+import { localeFromPathSegment } from '@/i18n/routing'
 import { loadPageProps } from '@/lib/page-props'
 
-const pageProps = await loadPageProps(Astro.params.locale, Astro.url.pathname)
-if (!pageProps) {
-    return new Response(null, { status: 404 })
+const locale = localeFromPathSegment(Astro.params.locale)
+if (!locale) {
+    return Astro.rewrite('/404')
 }
+
+const pageProps = await loadPageProps(locale, Astro.url.pathname)
 ---
 
 <Layout locale={pageProps.locale} messages={pageProps.messages}>

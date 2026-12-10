@@ -1,11 +1,11 @@
-import { AnchorHTMLAttributes, forwardRef, MouseEvent } from 'react'
+import { ComponentProps, MouseEvent } from 'react'
 import { useLocale } from 'use-intl'
 import { useFullPathname } from '@/contexts/pathname-context'
 import { routing, type Locale } from './routing'
 
 const LOCALE_COOKIE = 'NEXT_LOCALE'
 
-type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
+type LinkProps = Omit<ComponentProps<'a'>, 'href'> & {
     href: string
     locale?: Locale
 }
@@ -18,10 +18,7 @@ function localizeHref(href: string, locale: Locale, forcePrefix: boolean) {
     return `/${locale}${pathname}`
 }
 
-export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-    { href, locale, onClick, ...rest },
-    ref,
-) {
+export function Link({ href, locale, onClick, ref, ...rest }: LinkProps) {
     const currentLocale = useLocale()
     const isChangingLocale = locale != null && locale !== currentLocale
 
@@ -41,7 +38,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
             {...rest}
         />
     )
-})
+}
 
 export function usePathname() {
     const pathname = useFullPathname()

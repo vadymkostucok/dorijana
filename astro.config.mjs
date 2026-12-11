@@ -1,4 +1,5 @@
 import { defineConfig, fontProviders } from 'astro/config'
+import cloudflare from '@astrojs/cloudflare'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -11,6 +12,8 @@ const variableFont = {
 
 export default defineConfig({
     output: 'server',
+    adapter: cloudflare(),
+    session: false,
     integrations: [react()],
     fonts: [
         {

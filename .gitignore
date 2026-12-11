@@ -12,6 +12,10 @@
 /dist/
 /.astro/
 
+# cloudflare
+/.wrangler/
+.dev.vars
+
 # production
 /build
 

@@ -36,18 +36,9 @@ function removeTrailingSlash(pathname: string) {
     return pathname !== '/' && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
 }
 
-function alternateLinks(unprefixedPathname: string, request: Request, requestUrl: URL) {
-    const { headers } = request
-    const baseUrl = new URL(requestUrl)
-    const host = headers.get('x-forwarded-host') ?? headers.get('host')
-    if (host) {
-        baseUrl.port = ''
-        baseUrl.host = host
-    }
-    baseUrl.protocol = headers.get('x-forwarded-proto') ?? baseUrl.protocol
-
+function alternateLinks(unprefixedPathname: string, requestUrl: URL) {
     const link = (pathname: string, hreflang: string) =>
-        `<${new URL(pathname, baseUrl)}>; rel="alternate"; hreflang="${hreflang}"`
+        `<${new URL(pathname, requestUrl)}>; rel="alternate"; hreflang="${hreflang}"`
     const localeLinks = routing.locales.map((locale) =>
         link(locale === routing.defaultLocale ? unprefixedPathname : addLocalePrefix(unprefixedPathname, locale), locale),
     )
@@ -86,6 +77,6 @@ export const onRequest = defineMiddleware(async (context, next) => {
     if (prefixMatch && isDefaultLocale) return redirectTo(unprefixedPathname)
 
     const response = await next()
-    response.headers.set('Link', alternateLinks(unprefixedPathname, context.request, context.url))
+    response.headers.set('Link', alternateLinks(unprefixedPathname, context.url))
     return response
 })
